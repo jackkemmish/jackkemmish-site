@@ -1,8 +1,9 @@
 'use client'
 
-import { type ChangeEvent, useLayoutEffect, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useSyncExternalStore } from 'react'
+import { DarkIcon, LightIcon, SystemIcon } from '@/components/Switcher/icons'
+import { Switcher } from '@/components/Switcher/Switcher'
 import { applySavedTheme } from './applySavedTheme'
-import { DarkIcon, LightIcon, SystemIcon } from './icons'
 import styles from './ThemeSwitcher.module.css'
 
 const options = [
@@ -16,8 +17,7 @@ function applyTheme(theme: string) {
     else document.documentElement.dataset.theme = theme
 }
 
-function chooseTheme(event: ChangeEvent<HTMLInputElement>) {
-    const theme = event.target.value
+function chooseTheme(theme: string) {
     applyTheme(theme)
     try {
         localStorage.setItem('theme', theme)
@@ -43,26 +43,14 @@ export function ThemeSwitcher() {
     useLayoutEffect(applySavedTheme, [])
 
     return (
-        <fieldset className={styles.switcher}>
-            <legend className="visually-hidden">Colour theme</legend>
-            {options.map(({ value, label, Icon }) => (
-                <label
-                    key={value}
-                    className={styles.option}
-                    data-option={value}
-                    title={label}
-                >
-                    <input
-                        type="radio"
-                        name="theme"
-                        value={value}
-                        checked={value === theme}
-                        onChange={chooseTheme}
-                    />
-                    <Icon />
-                    <span className="visually-hidden">{label}</span>
-                </label>
-            ))}
-        </fieldset>
+        <div className={styles.themes}>
+            <Switcher
+                legend="Colour theme"
+                name="theme"
+                options={options}
+                value={theme}
+                onChange={chooseTheme}
+            />
+        </div>
     )
 }

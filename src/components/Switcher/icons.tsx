@@ -33,3 +33,16 @@ export const DarkIcon = () => (
         <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
     </Icon>
 )
+
+export const HumanIcon = () => (
+    <Icon>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4.5 21a7.5 7.5 0 0 1 15 0" />
+    </Icon>
+)
+
+export const MachineIcon = () => (
+    <Icon>
+        <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+    </Icon>
+)
