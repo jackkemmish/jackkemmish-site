@@ -31,7 +31,9 @@
     border: 1px solid var(--line);
     border-radius: 50%;
     pointer-events: none;
+    /* Cut off at the line to stay clear of the text, so the end has to follow the dot. */
     clip-path: inset(0 0 64% 0);
+    translate: var(--pull, 0);
 }
 
 .dot {
@@ -99,6 +101,7 @@
 
     .horizon::before {
         clip-path: none;
+        translate: none;
     }
 }
 

@@ -23,9 +23,11 @@ export function Horizon({ fallen = false }: { fallen?: boolean }) {
     function draw() {
         const { x, y } = body.current
         const dot = dotRef.current!
-        dot.style.translate = `${x.position}px ${y.position}px`
+        const pull = `${x.position}px ${y.position}px`
+        dot.style.translate = pull
         if (fallen) return
 
+        dot.parentElement!.style.setProperty('--pull', pull)
         const middle = dot.offsetLeft + dot.offsetWidth / 2 + x.position
         const across = (middle / dot.parentElement!.clientWidth) * 100
         lineRef.current!.setAttribute(
