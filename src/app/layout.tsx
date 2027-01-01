@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from 'next'
 import { ThemeScript } from '@/components/ThemeSwitcher/ThemeScript'
 import { ThemeSwitcher } from '@/components/ThemeSwitcher/ThemeSwitcher'
+import { profile } from '@/lib/profile/profile'
 import './globals.css'
 
-const title = 'Jack Kemmish, Senior Web Developer'
-const description =
-    'Jack Kemmish is a Senior Web Developer who builds fast, accessible websites that non-technical teams can manage themselves.'
+const { name, role, url } = profile
+const title = `${name}, ${role}`
+const description = `${name} is a ${role} who builds fast, accessible websites that non-technical teams can manage themselves.`
 
 export const metadata: Metadata = {
-    metadataBase: new URL('https://jackkemmish.co.uk'),
-    title: { default: title, template: '%s | Jack Kemmish' },
+    metadataBase: new URL(url),
+    title: { default: title, template: `%s | ${name}` },
     description,
     openGraph: {
         title,
         description,
         url: '/',
-        siteName: 'Jack Kemmish',
+        siteName: name,
         locale: 'en_GB',
         type: 'website',
     },
