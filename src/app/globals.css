@@ -77,7 +77,9 @@ header {
 
 main {
     display: grid;
-    grid-template-rows: 1fr auto auto;
+    grid-template-rows:
+        minmax(calc(100svh - var(--details, 100svh) - 1px), 1fr)
+        auto auto;
     min-height: 100vh;
     min-height: 100svh;
     overflow: clip;
@@ -99,6 +101,10 @@ h1 {
     max-width: 42rem;
     padding: 2rem var(--gutter) clamp(2.5rem, 10vh, 6rem);
     font-size: 1.25rem;
+}
+
+.details[hidden] {
+    display: none;
 }
 
 .role {
@@ -169,6 +175,7 @@ a:focus-visible {
     }
 
     main {
+        grid-template-rows: 1fr auto auto;
         height: 55mm;
         min-height: 0;
     }
@@ -178,7 +185,9 @@ a:focus-visible {
         font-size: 24pt;
     }
 
-    .details {
+    .details,
+    .details[hidden] {
+        display: grid;
         gap: 1.5mm;
         padding: 3mm var(--gutter) 5mm;
         font-size: 6.5pt;

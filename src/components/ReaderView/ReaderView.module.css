@@ -1,0 +1,55 @@
+.readers {
+    position: absolute;
+    top: 1.25rem;
+    right: var(--gutter);
+}
+
+.selectable [data-option]:has(:checked) {
+    background: var(--text);
+    color: var(--background);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 1rem;
+}
+
+.copy {
+    min-height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+}
+
+.copy:hover {
+    text-decoration-thickness: 3px;
+}
+
+.copy:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+.file {
+    margin: 0;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    .readers,
+    .machine {
+        display: none;
+    }
+}
