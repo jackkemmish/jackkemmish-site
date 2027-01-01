@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ThemeScript } from '@/components/ThemeSwitcher/ThemeScript'
 import { ThemeSwitcher } from '@/components/ThemeSwitcher/ThemeSwitcher'
 import './globals.css'
 
@@ -25,11 +26,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
         <html lang="en-GB" suppressHydrationWarning>
             <head>
-                <script
-                    dangerouslySetInnerHTML={{
-                        __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`,
-                    }}
-                />
+                <ThemeScript />
             </head>
             <body>
                 <header>

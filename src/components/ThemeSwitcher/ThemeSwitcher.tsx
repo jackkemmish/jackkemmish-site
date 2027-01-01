@@ -1,6 +1,7 @@
 'use client'
 
 import { type ChangeEvent, useLayoutEffect, useSyncExternalStore } from 'react'
+import { applySavedTheme } from './applySavedTheme'
 import { DarkIcon, LightIcon, SystemIcon } from './icons'
 import styles from './ThemeSwitcher.module.css'
 
@@ -39,12 +40,7 @@ export function ThemeSwitcher() {
     const theme = useSyncExternalStore(subscribe, currentTheme, () => 'system')
 
     // React's development remount clears attributes set on <html> by the head script.
-    useLayoutEffect(() => {
-        try {
-            const saved = localStorage.getItem('theme')
-            if (saved === 'light' || saved === 'dark') applyTheme(saved)
-        } catch {}
-    }, [])
+    useLayoutEffect(applySavedTheme, [])
 
     return (
         <fieldset className={styles.switcher}>
