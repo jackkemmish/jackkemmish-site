@@ -7,6 +7,7 @@ self.addEventListener('fetch', (event) => {
         fetch(request).catch(async () => {
             const saved = await caches.match(
                 request.mode === 'navigate' ? '/' : request,
+                { ignoreVary: true },
             )
             return saved ?? Response.error()
         }),
