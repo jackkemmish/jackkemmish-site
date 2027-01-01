@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Horizon } from '@/components/Horizon/Horizon'
+import { OfflineCopy } from '@/components/OfflineCopy/OfflineCopy'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -22,6 +23,7 @@ export default function Home() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
             />
+            <OfflineCopy />
             <h1>Jack Kemmish</h1>
             <Horizon />
             <div className="details">
