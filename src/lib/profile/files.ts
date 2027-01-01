@@ -52,6 +52,24 @@ ${linkList}
 `,
 }
 
+export const humansTxt = {
+    name: 'humans.txt',
+    type: 'text/plain; charset=utf-8',
+    body: `/* HUMAN */
+
+${name}
+${role}
+${links.map(({ label, href }) => `${label}: ${href}`).join('\n')}
+
+/* SITE */
+
+Built with: Next.js and vinext, on Cloudflare Workers
+Typeface: Schibsted Grotesk
+Source: https://github.com/jackkemmish/jackkemmish-site
+Orange dots: 1. Throw it.
+`,
+}
+
 export const files = [indexMd, llmsTxt, schemaJson]
 
 export const serve = ({ type, body }: (typeof files)[number]) =>
