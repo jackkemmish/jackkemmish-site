@@ -48,7 +48,7 @@ export function ThemeSwitcher() {
 
     return (
         <fieldset className={styles.switcher}>
-            <legend className={styles.hidden}>Colour theme</legend>
+            <legend className="visually-hidden">Colour theme</legend>
             {options.map(({ value, label, Icon }) => (
                 <label
                     key={value}
@@ -64,7 +64,7 @@ export function ThemeSwitcher() {
                         onChange={chooseTheme}
                     />
                     <Icon />
-                    <span className={styles.hidden}>{label}</span>
+                    <span className="visually-hidden">{label}</span>
                 </label>
             ))}
         </fieldset>

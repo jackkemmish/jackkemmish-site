@@ -3,6 +3,9 @@ import { Horizon } from '@/components/Horizon/Horizon'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
+const linkedIn = 'https://www.linkedin.com/in/jack-kemmish-429592107'
+const gitHub = 'https://github.com/jackkemmish'
+
 export default function Home() {
     return (
         <main>
@@ -16,16 +19,19 @@ export default function Home() {
                 </p>
                 <ul>
                     <li>
-                        <a
-                            href="https://www.linkedin.com/in/jack-kemmish-429592107"
-                            rel="me"
-                        >
-                            LinkedIn
+                        <a href={linkedIn} target="_blank" rel="me noopener">
+                            LinkedIn{' '}
+                            <span className="visually-hidden">
+                                (opens in a new tab)
+                            </span>
                         </a>
                     </li>
                     <li>
-                        <a href="https://github.com/jackkemmish" rel="me">
-                            GitHub
+                        <a href={gitHub} target="_blank" rel="me noopener">
+                            GitHub{' '}
+                            <span className="visually-hidden">
+                                (opens in a new tab)
+                            </span>
                         </a>
                     </li>
                 </ul>
