@@ -3,7 +3,21 @@
     --meet: 88%;
 
     position: relative;
-    border-top: 1px solid var(--line);
+    height: 1px;
+}
+
+.line {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--line);
+    pointer-events: none;
+}
+
+.line path {
+    vector-effect: non-scaling-stroke;
 }
 
 /* The centre sits at (0.96r, 0.28r) from the dot, so the circle always passes through it. */
@@ -61,7 +75,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .dot {
+    .hint {
         animation: nudge 900ms 1s ease-in-out;
     }
 }

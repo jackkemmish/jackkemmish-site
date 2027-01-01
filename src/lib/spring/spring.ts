@@ -1,5 +1,5 @@
-const STIFFNESS = 30
-const DAMPING = 3.5
+const STIFFNESS = 90
+const DAMPING = 5
 const BOUNCE = 0.7
 
 export type Axis = { position: number; velocity: number }
