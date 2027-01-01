@@ -22,11 +22,9 @@ The deployed site is the vinext build, so check changes there as well as in Next
 
 vinext does not self-host fonts from `next/font/google`, so the font is bundled through `@font-face` in `src/app/globals.css`.
 
-## Launch
+## Domains
 
-1. In `src/app/layout.tsx`, remove `robots: { index: false }`.
-2. In `cloudflare.config.ts`, add `domains: ["jackkemmish.co.uk", "www.jackkemmish.co.uk"]` to the Worker. `next.config.ts` redirects `www` to the main domain.
-3. Run `bun run deploy:vinext`.
+`cloudflare.config.ts` attaches `jackkemmish.co.uk` and `www.jackkemmish.co.uk` to the Worker. `next.config.ts` redirects `www` to the main domain.
 
 ## Font licence
 

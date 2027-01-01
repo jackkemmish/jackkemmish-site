@@ -9,7 +9,6 @@ export const metadata: Metadata = {
     metadataBase: new URL('https://jackkemmish.co.uk'),
     title,
     description,
-    robots: { index: false },
     openGraph: {
         title,
         description,
