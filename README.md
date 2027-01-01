@@ -6,15 +6,17 @@ Source for [jackkemmish.co.uk](https://jackkemmish.co.uk). A standard Next.js Ap
 
 Requires [Bun](https://bun.sh) and Node.js 22 or later. Run `bun install` first.
 
-| Command | Purpose |
-|---|---|
-| `bun run dev` | Next.js dev server |
-| `bun run build` | Next.js build, including type checking |
-| `bun run lint` | ESLint |
-| `bun run dev:vinext` | vinext dev server, using the Workers runtime |
-| `bun run build:vinext` | Build the Worker |
-| `bun run start:vinext` | Preview the built Worker |
-| `bun run deploy:vinext` | Build and deploy to Cloudflare |
+| Command                 | Purpose                                      |
+| ----------------------- | -------------------------------------------- |
+| `bun run dev`           | Next.js dev server                           |
+| `bun run build`         | Next.js build, including type checking       |
+| `bun run lint`          | ESLint                                       |
+| `bun run format`        | Format with Biome                            |
+| `bun run format:check`  | Check formatting without changing files      |
+| `bun run dev:vinext`    | vinext dev server, using the Workers runtime |
+| `bun run build:vinext`  | Build the Worker                             |
+| `bun run start:vinext`  | Preview the built Worker                     |
+| `bun run deploy:vinext` | Build and deploy to Cloudflare               |
 
 The deployed site is the vinext build, so check changes there as well as in Next.js. Run the two builds one at a time: both write generated types to `.next/types`.
 

@@ -1,134 +1,135 @@
 @font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("./fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
-  font-weight: 400 900;
-  font-display: swap;
+    font-family: 'Schibsted Grotesk';
+    src: url('./fonts/schibsted-grotesk-latin-wght-normal.woff2')
+        format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
 }
 
 :root {
-  --background: #eae6e5;
-  --text: #000000;
-  --line: #2f2e2e;
-  --accent: #ff8d31;
-  --gutter: clamp(1.25rem, 5vw, 5rem);
+    --background: #eae6e5;
+    --text: #000000;
+    --line: #2f2e2e;
+    --accent: #ff8d31;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
 
-  color-scheme: light;
-  background: var(--background);
-  color: var(--text);
-  font-family: "Schibsted Grotesk", Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+    color-scheme: light;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
+    line-height: 1.5;
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body,
 h1,
 p,
 ul {
-  margin: 0;
+    margin: 0;
 }
 
 main {
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow: clip;
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
 }
 
 h1 {
-  align-self: end;
-  width: min-content;
-  padding: 3rem var(--gutter) 1.5rem;
-  font-size: clamp(2.5rem, 1rem + 10vw, 10rem);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+    align-self: end;
+    width: min-content;
+    padding: 3rem var(--gutter) 1.5rem;
+    font-size: clamp(2.5rem, 1rem + 10vw, 10rem);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
 }
 
 .horizon {
-  --radius: max(36rem, 60vw);
-  --meet: 88%;
+    --radius: max(36rem, 60vw);
+    --meet: 88%;
 
-  position: relative;
-  border-top: 1px solid var(--line);
+    position: relative;
+    border-top: 1px solid var(--line);
 }
 
 .horizon::before,
 .horizon::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
+    content: '';
+    position: absolute;
+    border-radius: 50%;
 }
 
 /* The centre sits at (0.96r, 0.28r) from the dot, so the circle always passes through it. */
 .horizon::before {
-  top: calc(var(--radius) * -0.72);
-  left: calc(var(--meet) - var(--radius) * 0.04);
-  width: calc(var(--radius) * 2);
-  height: calc(var(--radius) * 2);
-  border: 1px solid var(--line);
-  clip-path: inset(0 0 64% 0);
+    top: calc(var(--radius) * -0.72);
+    left: calc(var(--meet) - var(--radius) * 0.04);
+    width: calc(var(--radius) * 2);
+    height: calc(var(--radius) * 2);
+    border: 1px solid var(--line);
+    clip-path: inset(0 0 64% 0);
 }
 
 .horizon::after {
-  top: -0.625rem;
-  left: calc(var(--meet) - 0.625rem);
-  width: 1.25rem;
-  height: 1.25rem;
-  background: var(--accent);
+    top: -0.625rem;
+    left: calc(var(--meet) - 0.625rem);
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--accent);
 }
 
 .details {
-  display: grid;
-  gap: 1rem;
-  max-width: 42rem;
-  padding: 2rem var(--gutter) clamp(2.5rem, 10vh, 6rem);
-  font-size: 1.25rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+    padding: 2rem var(--gutter) clamp(2.5rem, 10vh, 6rem);
+    font-size: 1.25rem;
 }
 
 .role {
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
 }
 
 ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  padding: 0;
-  list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 0;
+    list-style: none;
 }
 
 a {
-  display: inline-block;
-  padding: 0.25rem 0;
-  color: inherit;
-  font-weight: 600;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: inherit;
+    font-weight: 600;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
 a:hover {
-  text-decoration-thickness: 3px;
+    text-decoration-thickness: 3px;
 }
 
 a:focus-visible {
-  outline: 3px solid var(--text);
-  outline-offset: 4px;
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
 }
 
 @media (min-width: 64rem) {
-  .horizon {
-    --meet: 72%;
-  }
+    .horizon {
+        --meet: 72%;
+    }
 
-  .horizon::before {
-    clip-path: none;
-  }
+    .horizon::before {
+        clip-path: none;
+    }
 }
