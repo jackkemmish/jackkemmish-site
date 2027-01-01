@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Horizon } from '@/components/Horizon/Horizon'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -6,7 +7,7 @@ export default function Home() {
     return (
         <main>
             <h1>Jack Kemmish</h1>
-            <div className="horizon" aria-hidden="true" />
+            <Horizon />
             <div className="details">
                 <p className="role">Senior Web Developer</p>
                 <p>

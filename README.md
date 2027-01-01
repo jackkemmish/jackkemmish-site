@@ -11,6 +11,7 @@ Requires [Bun](https://bun.sh) and Node.js 22 or later. Run `bun install` first.
 | `bun run dev`           | Next.js dev server                           |
 | `bun run build`         | Next.js build, including type checking       |
 | `bun run lint`          | ESLint                                       |
+| `bun run test`          | Unit tests                                   |
 | `bun run format`        | Format with Biome                            |
 | `bun run format:check`  | Check formatting without changing files      |
 | `bun run dev:vinext`    | vinext dev server, using the Workers runtime |

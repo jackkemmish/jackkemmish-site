@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ThemeSwitcher } from '@/components/ThemeSwitcher/ThemeSwitcher'
 import './globals.css'
 
 const title = 'Jack Kemmish, Senior Web Developer'
@@ -22,8 +23,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
     return (
-        <html lang="en-GB">
-            <body>{children}</body>
+        <html lang="en-GB" suppressHydrationWarning>
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`,
+                    }}
+                />
+            </head>
+            <body>
+                <header>
+                    <ThemeSwitcher />
+                </header>
+                {children}
+            </body>
         </html>
     )
 }

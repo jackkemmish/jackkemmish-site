@@ -8,6 +8,7 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint",
+        "test": "bun test",
         "format": "biome format --write",
         "format:check": "biome format",
         "dev:vinext": "vite dev --port 3001",
