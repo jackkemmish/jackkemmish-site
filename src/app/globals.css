@@ -103,7 +103,8 @@ h1 {
     font-size: 1.25rem;
 }
 
-.details[hidden] {
+:root:not([data-view]) [data-reader='machine'],
+[data-view] [data-reader='human'] {
     display: none;
 }
 
@@ -186,7 +187,7 @@ a:focus-visible {
     }
 
     .details,
-    .details[hidden] {
+    [data-view] [data-reader='human'] {
         display: grid;
         gap: 1.5mm;
         padding: 3mm var(--gutter) 5mm;

@@ -4,7 +4,10 @@
     right: var(--gutter);
 }
 
-.selectable [data-option]:has(:checked) {
+/* The selection follows <html>, which is set before hydration, so it never flashes. */
+:root:not([data-view]) .readers [data-option='human'],
+[data-view='machine'] .readers [data-option='machine'],
+.toolbar [data-option]:has(:checked) {
     background: var(--text);
     color: var(--background);
 }
@@ -49,7 +52,7 @@
 
 @media print {
     .readers,
-    .machine {
+    [data-view] .machine {
         display: none;
     }
 }
