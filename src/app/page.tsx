@@ -6,9 +6,22 @@ export const metadata: Metadata = { alternates: { canonical: '/' } }
 const linkedIn = 'https://www.linkedin.com/in/jack-kemmish-429592107'
 const gitHub = 'https://github.com/jackkemmish'
 
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Jack Kemmish',
+    jobTitle: 'Senior Web Developer',
+    url: 'https://jackkemmish.co.uk/',
+    sameAs: [linkedIn, gitHub],
+}
+
 export default function Home() {
     return (
         <main>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+            />
             <h1>Jack Kemmish</h1>
             <Horizon />
             <div className="details">

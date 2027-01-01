@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { ThemeScript } from '@/components/ThemeSwitcher/ThemeScript'
 import { ThemeSwitcher } from '@/components/ThemeSwitcher/ThemeSwitcher'
 import './globals.css'
@@ -9,7 +9,7 @@ const description =
 
 export const metadata: Metadata = {
     metadataBase: new URL('https://jackkemmish.co.uk'),
-    title,
+    title: { default: title, template: '%s | Jack Kemmish' },
     description,
     openGraph: {
         title,
@@ -20,6 +20,13 @@ export const metadata: Metadata = {
         type: 'website',
     },
     twitter: { card: 'summary_large_image' },
+}
+
+export const viewport: Viewport = {
+    themeColor: [
+        { media: '(prefers-color-scheme: light)', color: '#eae6e5' },
+        { media: '(prefers-color-scheme: dark)', color: '#1f1e1e' },
+    ],
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

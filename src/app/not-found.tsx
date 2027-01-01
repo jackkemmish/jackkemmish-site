@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Horizon } from '@/components/Horizon/Horizon'
 
-export const metadata: Metadata = { title: 'Page not found | Jack Kemmish' }
+export const metadata: Metadata = { title: 'Page not found' }
 
 export default function NotFound() {
     return (
