@@ -146,3 +146,59 @@ a:focus-visible {
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+@page {
+    size: 85mm 55mm;
+    margin: 0;
+}
+
+@media print {
+    :root {
+        --background: #ffffff;
+        --text: #000000;
+        --line: #2f2e2e;
+        --gutter: 6mm;
+
+        transition: none;
+    }
+
+    header,
+    .visually-hidden,
+    .role ~ p {
+        display: none;
+    }
+
+    main {
+        height: 55mm;
+        min-height: 0;
+    }
+
+    h1 {
+        padding: 0 var(--gutter) 3mm;
+        font-size: 24pt;
+    }
+
+    .details {
+        gap: 1.5mm;
+        padding: 3mm var(--gutter) 5mm;
+        font-size: 6.5pt;
+    }
+
+    .role {
+        font-size: 10pt;
+    }
+
+    ul {
+        display: block;
+    }
+
+    a {
+        padding: 0;
+        text-decoration: none;
+    }
+
+    a[href^='http']::after {
+        content: attr(href);
+        font-weight: 400;
+    }
+}

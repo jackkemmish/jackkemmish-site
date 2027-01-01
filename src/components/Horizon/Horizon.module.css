@@ -101,3 +101,20 @@
         clip-path: none;
     }
 }
+
+@media print {
+    .horizon {
+        --radius: 60mm;
+        --meet: 88%;
+    }
+
+    .dot {
+        --size: 5mm;
+
+        print-color-adjust: exact;
+    }
+
+    .dot svg {
+        display: none;
+    }
+}
